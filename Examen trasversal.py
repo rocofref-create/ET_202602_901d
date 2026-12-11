@@ -44,29 +44,29 @@ def buscar_codigo(dicionario, codigo):
             return True
     return False
 
-def total_unidades(datos,stock,criterios):
+def total_unidades(datos,oferta,criterios):
     total = 0
     for codigo in datos:
         if datos[codigo][1].lower() == criterios.lower():
-            total += stock [codigo][1]
+            total += oferta [codigo][1]
     print("Total de Unidades", total)
 
-def buscar_precio(datos, stock,minimo,maximo):
+def buscar_precio(datos, oferta,minimo,maximo):
     resultados = []
-    for codigo in stock:
-        if minimo <= stock [codigo][0] <= maximo and stock [codigo][1]> 0:
-            resultados.append()(datos[codigo][0] + "--" + codigo)
-    resultados.sort()
+    for codigo in oferta:
+        if minimo <= oferta [codigo][0] <= maximo and oferta [codigo][1]> 0:
+            resultados.append(datos[codigo][0] + "--" + codigo)
+        resultados.sort()
     
-    if len[resultados] == 0:
-        print("no hay registro")
+        if len[resultados] == 0:
+            print("no hay registro")
     
-    for resultado in resultados:
-        print(resultado)
+        for resultado in resultados:
+            print(resultado)
 
-def actualizar_precio(stock,codigo,precio):
-    if buscar_codigo[stock,codigo]:
-        stock [codigo][0] = precio
+def actualizar_precio(oferta,codigo,precio):
+    if buscar_codigo[oferta,codigo]:
+        oferta [codigo][0] = precio
         return True
     return False
 
@@ -93,3 +93,51 @@ while True:
     print("5. Eliminar paquete")
     print("6. Salir")
     print("====================================")
+    opcion = leer_opcion()
+    if opcion == 1:
+        criterios = input("ingrese el tipo de paquete a consultar: ")
+        total_unidades(paquetes,oferta,criterios)
+
+    elif opcion == 2:
+        while True:
+            try:
+                minimo = int(input("Ingrese precio minimo: "))
+                maximo = int(input("Ingrese precio maximo: "))
+                if 0 <= minimo <= maximo:
+                    break
+                print("codigo invalido")
+            except ValueError:
+                print("Debe de ingresar valores enteros")
+        buscar_precio(paquetes,oferta,minimo,maximo)
+
+    elif opcion == 3:
+        seguir = "s"
+        while seguir == "s":
+            codigo = input("ingrese el codigo del paquete: ").strip().upper
+            try:
+                precio = int(input("ingrese nuevo precio: "))
+                if precio <= 0:
+                    print("precio invalido")
+                
+                elif actualizar_precio(oferta,codigo,precio):
+                    print("precio actualizado")
+
+                else:
+                    print("El codigo no existe")
+            
+            except ValueError:
+                print("Debe de ingresar un numero entero")
+            seguir = input("¿Desea actualizar otro precio (s/n)?: ").strip().lower()
+
+    elif opcion == 5:
+        
+        codigo = input("ingrese el codigo que desea eliminar: ").strip().lower()
+        
+        if eliminar_registro(paquetes,oferta,codigo):
+            print("Paquete eliminado")
+        else:
+            print("el codigo no existe")
+
+    else:
+        print("programa finalizado")
+        break
